@@ -113,6 +113,115 @@ def cli(
 
 
 @app.command()
+def develop_partner(
+    identity: Path,
+    source: Path,
+    performance: Path,
+    brief: Path,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Design an individual for an existing encounter and contrast two ways to play it. Model-backed."""
+    typer.echo(
+        asyncio.run(
+            lib.develop_partner(identity, source, performance, brief, output, agent_provider, model, reasoning_effort)
+        ).model_dump_json(indent=2)
+    )
+
+
+@app.command()
+def direct_ensemble(
+    identity: Path,
+    source: Path,
+    performance: Path,
+    left: Path,
+    right: Path,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Reconcile two partner designs and direct a shared three-beat encounter. Model-backed."""
+    typer.echo(
+        asyncio.run(
+            lib.direct_ensemble(
+                identity, source, performance, left, right, output, agent_provider, model, reasoning_effort
+            )
+        ).model_dump_json(indent=2)
+    )
+
+
+@app.command()
+def inspect_ensemble(
+    plan: Path,
+    pictures: Path,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Read the interaction without disclosing the intended decision or identity. Model-backed."""
+    typer.echo(
+        asyncio.run(
+            lib.inspect_ensemble(plan, pictures, output, agent_provider, model, reasoning_effort)
+        ).model_dump_json(indent=2)
+    )
+
+
+@app.command()
+def assemble_ensemble(performance: Path, left: Path, right: Path, plan: Path, pictures: Path, output: Path) -> None:
+    """Compare group acting with individual references and independent readings. Deterministic."""
+    typer.echo(lib.assemble_ensemble(performance, left, right, plan, pictures, output).model_dump_json(indent=2))
+
+
+@app.command()
+def translate_style(
+    identity: Path,
+    performance: Path,
+    brief: Path,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Translate an accepted likeness and choice into a new visual treatment. Model-backed."""
+    typer.echo(
+        asyncio.run(
+            lib.translate_style(identity, performance, brief, output, agent_provider, model, reasoning_effort)
+        ).model_dump_json(indent=2)
+    )
+
+
+@app.command()
+def assess_continuity(
+    identity: Path,
+    performance: Path,
+    plan: Path,
+    pictures: Path,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Compare a rendered treatment with original plates and a blind observation. Model-backed."""
+    typer.echo(
+        asyncio.run(
+            lib.assess_continuity(
+                identity, performance, plan, pictures, output, agent_provider, model, reasoning_effort
+            )
+        ).model_dump_json(indent=2)
+    )
+
+
+@app.command()
+def assemble_styles(identity: Path, performance: Path, collection: Path, output: Path) -> None:
+    """Build a portable side-by-side comparison with original plates. Deterministic."""
+    typer.echo(lib.assemble_styles(identity, performance, collection, output).model_dump_json(indent=2))
+
+
+@app.command()
 def develop_inner_life(
     identity: Path,
     source: Path,
@@ -244,6 +353,35 @@ def assemble_sheet(
     """Build a portable identity sheet for creator review. Deterministic."""
     result = lib.assemble_sheet(plan, structure, heads, layers, likeness, output, variation, review, renderer)
     typer.echo(result.model_dump_json(indent=2))
+
+
+@app.command()
+def plan_cast(
+    source: Path,
+    intention: str,
+    output: Path,
+    agent_provider: AgentProvider | None = None,
+    model: str | None = None,
+    reasoning_effort: ReasoningEffort | None = None,
+) -> None:
+    """Identify roles, compare interpretations and prioritize character studies. Model-backed."""
+    typer.echo(
+        asyncio.run(lib.plan_cast(source, intention, output, agent_provider, model, reasoning_effort)).model_dump_json(
+            indent=2
+        )
+    )
+
+
+@app.command()
+def check_continuity(plan: Path, source: Path, production: Path) -> None:
+    """Check event order, item changes and reference versions across a cast. Deterministic."""
+    typer.echo(lib.check_continuity(plan, source, production).model_dump_json(indent=2))
+
+
+@app.command()
+def assemble_book(plan: Path, source: Path, production: Path, output: Path) -> None:
+    """Build an offline cast book with character records, continuity findings and selected plates. Deterministic."""
+    typer.echo(lib.assemble_book(plan, source, production, output).model_dump_json(indent=2))
 
 
 @app.command()

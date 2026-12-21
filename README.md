@@ -4,9 +4,15 @@
 
 Cast Study turns a chosen character reference into a plan for identity drawings and helps you test how an audience might read the character's choices. It works as a Python library and a CLI.
 
+Start from text with [cast development](docs/cast-development.md). Choose study depth, carry caller-authored work forward and check declared continuity before building an offline review.
+
 Start with the [identity sheet workflow](docs/identity-sheets.md). Direct head, body and wardrobe studies. Supply drawings from your own artist or image renderer. Compare independent reviews, revise a view and build an offline review page.
 
 Continue with [expression and performance studies](docs/performance.md) to test an interpretation in facial and physical action, then compare the drawings with a fresh viewer's reading.
+
+Use [visual translation and continuity](docs/styles.md) to compare styles with the original, isolate a beat and test a second action without showing the earlier drawing to the designer.
+
+Use [ensemble studies](docs/ensemble.md) to develop two partners for an established character and see how one partner's attention changes the reading of the encounter.
 
 ## Install
 

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title | Cast Study</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding:15px}body{margin:0;background:#f6f2e9;color:#223934;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,1340px);margin:auto;padding:22px 0 70px}header,nav,.bar,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.bar{justify-content:space-between}header{border-bottom:1px solid #acb3a9;padding:0 0 14px}a{color:inherit;text-underline-offset:4px}header a{margin-left:14px;font-size:14px}.label,dt,.counter{font:600 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase;color:#884021}dt{margin:16px 0 3px}dd{margin:0}h1,h2,h3,summary{font:normal 56px/1.06 Georgia,serif;letter-spacing:-.035em;margin:20px 0}h2{font-size:41px}h3{font-size:27px}button{font:inherit;background:transparent;border:1px solid #a5afa1;color:inherit;border-radius:4px;padding:7px 16px;cursor:pointer}button:hover,button:focus-visible{border-color:#163c35}button[aria-pressed=true]{background:#18443c;border-color:#18443c;color:white}img{display:block;width:100%}a img{cursor:zoom-in}img{background:#eee4d7}.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,19%);gap:22px;align-items:start}#big{width:100%;aspect-ratio:16/9;object-fit:contain}#sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#sequence img{aspect-ratio:16/9;object-fit:contain}.thumbs{display:grid;gap:8px}.thumbs button{padding:3px;border:2px solid transparent;position:relative}.thumbs button[aria-pressed=true]{border-color:#18443c;background:transparent}.thumbs span{position:absolute;top:7px;left:7px;background:#18443c;color:white;padding:1px 6px;font:12px/1.6 monospace}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.controls p{margin:0;font-size:14px}summary{font-size:24px;margin:12px 0;cursor:pointer}details{border-block:1px solid #bcc2b6;margin:16px 0;padding:5px 0}details+details{border-top:0;margin-top:-16px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}.panel{padding-top:12px;margin:34px auto;max-width:1100px}.panel img{max-height:85vh;object-fit:contain}.hint{font-size:14px;color:#485e54}blockquote{font:22px/1.4 Georgia,serif;margin:16px 0}.switch{font-size:14px}footer{margin-top:35px} [hidden]{display:none!important}
+@media(max-width:760px){.columns,.stage,#sequence{grid-template-columns:1fr;gap:8px}.thumbs{grid-template-columns:repeat(3,1fr);gap:4px}header a{margin:0 8px 0 0}h1{font-size:38px}h2{font-size:30px}.counter{font-size:10px}.bar{margin-bottom:14px}button{padding:6px 11px}.thumbs span{font-size:10px;top:4px;left:4px}main{padding-top:14px}}
+</style></head>
+<body><main id="top">
+<header><div class="label">Cast Study &nbsp; / &nbsp; Ensemble</div><nav aria-label="Individual studies"><a href="#left">$left</a><a href="#lead">$lead</a><a href="#right">$right</a></nav></header>
+<div class="bar"><h1>$title</h1><nav class="switch" aria-label="Viewing mode"><button id="single" aria-pressed="true">Frame</button><button id="all" aria-pressed="false">Sequence</button></nav></div>
+<div class="controls"><p>$question</p><div $toggle class="switch"><span class="counter">Middle frame</span><button id="a" aria-pressed="true">A</button><button id="b" aria-pressed="false">B</button></div></div>
+<div class="stage" id="stage">
+<a id="full" href="before.png" target="_blank" rel="noopener"><img id="big" src="before.png" alt="Frame 1"></a>
+<nav class="thumbs" aria-label="Select beat">
+<button aria-pressed="true"><img src="before.png" alt="First frame"><span>01</span></button>
+<button aria-pressed="false"><img id="middle" src="main.png" alt="Middle frame"><span>02</span></button>
+<button aria-pressed="false"><img src="after.png" alt="Final frame"><span>03</span></button>
+</nav></div>
+<div id="sequence" hidden>
+<a href="before.png" target="_blank" rel="noopener"><img src="before.png" alt="First frame"></a>
+<a id="centerlink" href="main.png" target="_blank" rel="noopener"><img id="center" src="main.png" alt="Middle frame"></a>
+<a href="after.png" target="_blank" rel="noopener"><img src="after.png" alt="Final frame"></a>
+</div>
+<p class="hint">Use the left and right arrow keys to step through. Open any large drawing for full size. <span $toggle>Switch A and B to compare the middle drawings. The first and last are shared.</span></p>
+<details><summary>What did a fresh viewer see?</summary>
+<p>Each version was read in a separate model session with just the three images in order. These readings are interpretations of still pictures.</p><div class="columns">$readings</div></details>
+<details><summary>Reveal the acting choices</summary><dl>$direction</dl>
+<p class="hint">The notes describe the requested changes. Check the artwork for other differences introduced by the renderer.</p><a href="encounter.json">Direction record</a></details>
+$people
+<section id="lead" class="panel"><h2>$lead</h2><p>Original acting references for comparison with the ensemble.</p>
+<a href="expression.png" target="_blank" rel="noopener"><img src="expression.png" alt="$lead facial acting"></a>
+<a href="body.png" target="_blank" rel="noopener"><img src="body.png" alt="$lead physical acting"></a></section>
+<footer><a href="#top">Return to the ensemble</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),buttons=Array.from(document.querySelectorAll('.thumbs button'));
+let beat=0,version='main',all=false;
+function pressed(button,active){button.setAttribute('aria-pressed',String(active))}
+function show(){
+ const src=['before',version,'after'][beat]+'.png';
+ el('big').src=el('full').href=src;
+ el('big').alt='Frame '+(beat+1);
+ el('center').src=el('centerlink').href=el('middle').src=version+'.png';
+ el('sequence').hidden=!all;el('stage').hidden=all;
+ pressed(el('single'),!all);pressed(el('all'),all);
+ pressed(el('a'),version==='main');pressed(el('b'),version==='alternate');
+ buttons.forEach((b,i)=>pressed(b,beat===i));
+}
+buttons.forEach((b,i)=>b.onclick=()=>{beat=i;show()});
+el('all').onclick=()=>{all=true;show()};
+el('single').onclick=()=>{all=false;show()};
+for(const v of ['a','b'])el(v).onclick=()=>{version=v==='a'?'main':'alternate';beat=1;show()};
+document.addEventListener('keydown',event=>{
+ if(event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+ if(el('stage').getBoundingClientRect().bottom<0)return;
+ event.preventDefault();all=false;beat=(beat+(event.key==='ArrowLeft'?2:1))%3;show();
+});
+</script></body></html>

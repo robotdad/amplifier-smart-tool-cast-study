@@ -3,15 +3,25 @@
 from cast_study.capabilities.app import mcp_server as app_server_module
 from cast_study.capabilities.app import server as app_module
 from cast_study.capabilities.app.mcp_server import AppServer
+from cast_study.capabilities.assemble_book.operation import assemble_book as assemble_book
+from cast_study.capabilities.assemble_ensemble.operation import assemble_ensemble as assemble_ensemble
 from cast_study.capabilities.assemble_performance.operation import assemble_performance as assemble_performance
 from cast_study.capabilities.assemble_sheet.assemble import assemble_sheet as assemble_sheet
+from cast_study.capabilities.assemble_styles.operation import assemble_styles as assemble_styles
+from cast_study.capabilities.assess_continuity.operation import assess_continuity as assess_continuity
+from cast_study.capabilities.check_continuity.operation import check_continuity as check_continuity
 from cast_study.capabilities.design_identity.design import design_identity as design_identity
 from cast_study.capabilities.develop_inner_life.operation import develop_inner_life as develop_inner_life
+from cast_study.capabilities.develop_partner.operation import develop_partner as develop_partner
+from cast_study.capabilities.direct_ensemble.operation import direct_ensemble as direct_ensemble
 from cast_study.capabilities.direct_performance.operation import direct_performance as direct_performance
+from cast_study.capabilities.inspect_ensemble.operation import inspect_ensemble as inspect_ensemble
 from cast_study.capabilities.inspect_performance.operation import inspect_performance as inspect_performance
 from cast_study.capabilities.inspect_sheet.inspect import inspect_sheet as inspect_sheet
 from cast_study.capabilities.intelligence_models import intelligence_models
+from cast_study.capabilities.plan_cast.operation import plan_cast as plan_cast
 from cast_study.capabilities.revise_study.revise import revise_study as revise_study
+from cast_study.capabilities.translate_style.operation import translate_style as translate_style
 from cast_study.core import manifest
 from cast_study.core import skill as skill_module
 from cast_study.schemas import IntelligenceModels, Manifest

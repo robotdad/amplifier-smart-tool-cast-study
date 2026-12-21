@@ -1,6 +1,6 @@
 # Library Reference
 
-See [identity sheets](identity-sheets.md) and [acting studies](performance.md) for inputs, limits and the eight character development calls.
+See [cast development](cast-development.md), [identity sheets](identity-sheets.md), [acting studies](performance.md), [visual translation](styles.md) and [ensemble studies](ensemble.md) for inputs, limits and the eighteen character development calls.
 
 Every capability of Cast Study is reachable from `cast_study.lib`.
 All other surfaces, including the CLI, are thin wrappers over the library and add no capability of their own.

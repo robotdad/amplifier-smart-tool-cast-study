@@ -1,0 +1,3 @@
+Pass PERFORMANCE (lead acting edition), LEFT and RIGHT partner folders, PLAN (direct-ensemble JSON), PICTURES (parent folder of main and optional alternate) and OUTPUT (new folder). Include model.png, partner.json, acting.png and any prior adjustment.txt for each partner. Each version requires before.png, choice.png, after.png and viewer.json. Only the middle picture may differ across versions.
+Returns Gallery and builds a portable offline index.html with individual and group artwork, interpretations, excerpts and model readings. Inspect before sharing. No model calls.
+Optional PICTURES/notes.txt contains UTF-8 studio observations to reveal with the direction. Review the drawings for changes beyond the intended intervention.

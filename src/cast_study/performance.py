@@ -13,6 +13,7 @@ class Moment(Record):
     start: Text
     end: Text
     staging: Text
+    medium: Text | None = None
 
     def select(self, text: str) -> str:
         i = text.find(self.start)

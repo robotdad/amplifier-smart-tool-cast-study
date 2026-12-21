@@ -14,6 +14,66 @@ DISTRIBUTION = "cast-study"
 # the Markdown in the `skills/` folder beside its code, at `capabilities/<name>/skills/skill_<capability>.md`.
 CAPABILITIES = (
     Capability(
+        "assemble-book",
+        "Build an offline cast book with character records, continuity findings and selected plates.",
+        False,
+        "capabilities/assemble_book/skills/skill_assemble_book.md",
+    ),
+    Capability(
+        "check-continuity",
+        "Check event order, item changes and reference versions across a cast.",
+        False,
+        "capabilities/check_continuity/skills/skill_check_continuity.md",
+    ),
+    Capability(
+        "plan-cast",
+        "Identify roles, compare interpretations and prioritize character studies.",
+        True,
+        "capabilities/plan_cast/skills/skill_plan_cast.md",
+    ),
+    Capability(
+        "assemble-ensemble",
+        "Compare group acting with individual references and independent readings.",
+        False,
+        "capabilities/assemble_ensemble/skills/skill_assemble_ensemble.md",
+    ),
+    Capability(
+        "inspect-ensemble",
+        "Read the interaction without disclosing the intended decision or identity.",
+        True,
+        "capabilities/inspect_ensemble/skills/skill_inspect_ensemble.md",
+    ),
+    Capability(
+        "direct-ensemble",
+        "Reconcile two partner designs and direct a shared three-beat encounter.",
+        True,
+        "capabilities/direct_ensemble/skills/skill_direct_ensemble.md",
+    ),
+    Capability(
+        "develop-partner",
+        "Design an individual for an existing encounter and contrast two ways to play it.",
+        True,
+        "capabilities/develop_partner/skills/skill_develop_partner.md",
+    ),
+    Capability(
+        "assemble-styles",
+        "Build a portable side-by-side comparison with original plates.",
+        False,
+        "capabilities/assemble_styles/skills/skill_assemble_styles.md",
+    ),
+    Capability(
+        "assess-continuity",
+        "Compare a rendered treatment with original plates and a blind observation.",
+        True,
+        "capabilities/assess_continuity/skills/skill_assess_continuity.md",
+    ),
+    Capability(
+        "translate-style",
+        "Translate an accepted likeness and choice into a new visual treatment.",
+        True,
+        "capabilities/translate_style/skills/skill_translate_style.md",
+    ),
+    Capability(
         "assemble-performance",
         "Export an offline comparison of acting, interpretation and observation.",
         False,

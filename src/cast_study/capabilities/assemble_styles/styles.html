@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$character | Cast Study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3eb;color:#1e3532;font:16px/1.45 system-ui,sans-serif}main{max-width:1800px;margin:auto;padding:24px 3.5vw 60px}header,nav,.bar,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header,span,dt{font:600 11px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}header{border-bottom:1px solid #9eaaa0;padding-bottom:14px}header span,span,dt{color:#995026}h1,h2,h3{font:normal 62px/1.04 Georgia,serif;letter-spacing:-.045em;margin:22px 0}h2{font-size:34px}h3{font-size:28px}a{color:inherit;text-underline-offset:4px}button,select{color:inherit;font:inherit;font-size:14px;padding:9px 14px;border:1px solid #a9b0a4;border-radius:4px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#1b4a43;color:white;border-color:#1b4a43}button:hover,select:hover{border-color:#1b4a43}nav{justify-content:start;gap:5px}select{max-width:100%}p{margin:12px 0;color:#485c54;font-size:14px}.controls{border-top:1px solid #ced1c7;padding-top:14px}.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1.1vw}figure{margin:0}figcaption{margin:13px 0 10px;font:normal clamp(16px,1.45vw,24px)/1.3 Georgia,serif}figure span{margin-right:5px}figure a{display:block;overflow:hidden;background:#eee6da;cursor:zoom-in}img{display:block;width:100%}.crop img{width:300%;max-width:none;transform:translateX(var(--offset))}.portrait a{aspect-ratio:4/5}.portrait img{height:100%;object-fit:cover}.portrait [data-col="0"] img{object-position:50% center}.pair{max-width:1150px;margin:auto}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}details{border-block:1px solid #b6bbae;padding:16px 0;margin-top:28px}summary{cursor:pointer;font:24px Georgia,serif}article{padding-right:12px}dd{margin:5px 0 18px;font-size:15px}#feature{max-width:1150px;margin:48px auto}#feature figcaption{font-size:20px}[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.strip,.notes{grid-template-columns:1fr}h1{font-size:46px}main{padding:18px 14px}button,select{padding:7px 9px;font-size:13px}figcaption{font-size:16px}header{font-size:10px}.controls{gap:14px}}
+.portrait [data-col="0"] img{transform:scale(1.11)}
+.crop a{margin:auto;width:var(--fit,100%)}
+</style></head>
+<body><main>
+<header>Cast Study &nbsp; / &nbsp; Visual translation <span>Continuity review</span></header>
+<div class="bar"><h1>$character</h1><select aria-label="Compare with original" id="filter"><option value="all">All treatments</option>$options</select></div>
+<div class="controls"><nav id="sheets" aria-label="Study"><button>Portrait</button><button>Expression</button><button>Body</button><button>Second moment</button></nav>
+<nav id="beats" aria-label="Beat" hidden><button>Sequence</button><button>01</button><button>02</button><button>03</button></nav></div>
+<p id="hint" aria-live="polite"></p>
+<div class="grid portrait" id="art">$cards</div>
+<p>Open any image for its full sheet. Single beats show equal thirds of the original artwork.</p>
+<details><summary>Continuity notes</summary><p>The first viewer saw only the new expression and body sheets. A separate reviewer compared the originals and new images with the direction. These are model observations for review. Timing in motion remains untested.</p>
+<div class="grid notes" id="notes">$notes</div></details>
+$feature
+</main>
+<script>
+const get=id=>document.getElementById(id),art=get('art'),filter=get('filter');
+let sheet=0,beat=2;
+const prompts=['Compare the shapes around the eyes, nose and chin. Which portrait feels like the same individual?', 'When do you see a choice? Follow the eyes and mouth before checking the gesture.', 'Does the body commit at the same moment as the face?', 'An independent interpretation. Compare the impulse, weight and outcome across versions.'];
+function align(){
+ const images=Array.from(art.querySelectorAll('img'));
+ if(!images.every(img=>img.complete&&img.naturalHeight))return;
+ const ratios=images.map(img=>img.naturalWidth/img.naturalHeight);
+ const max=Math.max(...ratios);
+ images.forEach((img,i)=>img.parentElement.style.setProperty('--fit',100*ratios[i]/max+'%'));
+}
+art.querySelectorAll('img').forEach(img=>img.addEventListener('load',align));
+function refresh(){
+ const all=filter.value==='all',strip=sheet>0&&beat===0;
+ get('beats').hidden=sheet===0;get('hint').textContent=prompts[sheet];
+ document.querySelectorAll('[data-col]').forEach(el=>el.hidden=!all&&el.dataset.col!=='0'&&el.dataset.col!==filter.value);
+ art.style.setProperty('--cols',all?art.children.length:2);
+ get('notes').style.setProperty('--cols',all?Math.min(3,art.children.length-1):1);
+ art.className='grid '+(sheet===0?'portrait':strip?'strip':'')+(all?'':' pair');
+ for(const card of art.children){
+   const n=card.dataset.col,path=n+'-'+sheet+'.png',img=card.querySelector('img');
+   if(img.getAttribute('src')!==path)img.src=path;
+   card.querySelector('a').href=path;
+   card.classList.toggle('crop',sheet>0&&!strip);
+   card.style.setProperty('--offset',String(-(beat-1)*100/3)+'%');
+ }
+ align();
+ for(const [id,value] of [['sheets',sheet],['beats',beat]])Array.from(get(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===value)));
+}
+Array.from(get('sheets').children).forEach((b,i)=>b.onclick=()=>{sheet=i;refresh()});
+Array.from(get('beats').children).forEach((b,i)=>b.onclick=()=>{beat=i;refresh()});
+filter.onchange=refresh;refresh();
+</script></body></html>

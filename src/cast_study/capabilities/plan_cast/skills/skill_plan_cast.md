@@ -1,0 +1,3 @@
+Pass SOURCE (authorized UTF-8 text), INTENTION (purpose, medium, audience, scope and exclusions) and OUTPUT (new JSON path). One fresh session receives the full text and assignment. Choose --agent-provider, --model and --reasoning-effort. Up to 210 seconds, cost unknown. Check OUTPUT.attempt before retrying.
+
+Returns a proposed cast with exact source excerpts, depth and reasons, interpretations, behavioral and voice cues, wrong readings and discriminating studies. Exact matching checks presence only. Inspect relevance and omissions. No images, approvals or additional calls. A caller may branch the plan, credit its own author and omit run. Pass the result to check-continuity or assemble-book.

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from cast_study.identity import Design, Direction, Plan, commission, pin, read, references, save
+from cast_study.identity import Design, Direction, Plan, commission, pin, read, references, save, treatment
 from cast_study.intelligence.interface import Intelligence
 from cast_study.schemas import AgentProvider, CastStudyError, ReasoningEffort
 
@@ -15,7 +15,7 @@ Identify 3-5 recognition anchors across views (anchors), what can change (variab
 interpretation (behavior), uncertainty about an unseen angle or inferred detail (uncertainty), and one genuine question
 for a fresh reviewer (question). Keep each short. Challenge the premise when a habit has been mistaken for anatomy.
 For each of the next three fields write an independent executable image prompt, 100-165 words each. Describe the particular
-individual concretely, including relative proportions and silhouette. Maintain the linework, paper and finish of reference one.
+individual concretely, including relative proportions and silhouette. Respect the target medium across views.
 Keep one clean landscape page per prompt, evenly spaced, fixed scale, no captions, diagrams, extra figures, scenery or dramatic lighting.
 - structure: same individual three times full-length at matching head and ground lines. Front, strict side facing page right,
 rear three-quarter. Simple base wardrobe. Quiet natural balanced posture, hands free, no signature pose or props.
@@ -55,6 +55,8 @@ async def design_identity(
         raise CastStudyError("bad-source", "Cannot read the source.", "Supply a UTF-8 text file.") from e
     prompt = (
         PROMPT
+        + "\n"
+        + treatment(choice.medium)
         + "\nDirection:\n"
         + choice.model_dump_json(exclude={"retained", "owner", "likeness_sha256", "variation_sha256", "source_sha256"})
         + "\nSource:\n"

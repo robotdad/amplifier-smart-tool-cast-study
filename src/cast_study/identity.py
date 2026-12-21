@@ -24,6 +24,18 @@ class Record(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+def treatment(medium: str | None) -> str:
+    target = (
+        medium or "Follow the supplied artistic direction. Where unspecified, continue the working reference medium."
+    )
+    return (
+        f"Target medium: {target}\n"
+        "State the treatment in each independent commission. Carry the character and action across media. "
+        "Separate identity from incidental reference style, setting and lighting. "
+        "When a cue would be lost at the requested scale, find a readable equivalent."
+    )
+
+
 class Direction(Record):
     """A selection supplied by the owner. Context can include project-specific evidence and risks."""
 
@@ -32,6 +44,7 @@ class Direction(Record):
     decision: Text
     scope: Text
     context: Text
+    medium: Text | None = None
     open_questions: Text
     retained: list[Text]
     likeness_sha256: Digest
@@ -128,8 +141,13 @@ def load_bytes(file: Path) -> bytes:
 
 
 def read[T: Record](file: Path, kind: type[T]) -> T:
+    return read_version(file, kind)[0]
+
+
+def read_version[T: Record](file: Path, kind: type[T]) -> tuple[T, str]:
+    data = load_bytes(file)
     try:
-        return kind.model_validate_json(load_bytes(file))
+        return kind.model_validate_json(data), digest(data)
     except ValidationError as e:
         error = e.errors(include_input=False)[0]
         raise CastStudyError(
@@ -244,10 +262,16 @@ async def commission[T: Record](
     """Reserve one attempt before starting. Keep the reservation on an uncertain outcome."""
     adapter, selected = select_intelligence(intelligence, agent_provider, model, DEFAULT_INTELLIGENCE_MODELS)
     # An image provider can drop pixels when a submission tool triggers a second turn.
-    prompt += (
-        "\nAnswer in one message, only a JSON object. No tools or code fences. If any image is missing set visible to UNAVAILABLE. Otherwise identify an incidental visual detail in each image absent from the instructions. Required nonempty string fields: "
-        + ", ".join(schema.model_fields)
-    )
+    if images:
+        prompt += (
+            "\nAnswer in one message, only a JSON object. No tools or code fences. If any image is missing set visible to UNAVAILABLE. Otherwise identify an incidental visual detail in each image absent from the instructions. Required nonempty string fields: "
+            + ", ".join(schema.model_fields)
+        )
+    else:
+        prompt += (
+            "\nAnswer in one message, only a JSON object. No tools or code fences. Match this schema: "
+            + json.dumps(schema.model_json_schema())
+        )
     request = AgentRequest(
         initial_message=prompt,
         model=selected,

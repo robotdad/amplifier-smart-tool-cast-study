@@ -1,5 +1,11 @@
 # CLI Reference
 
+See [cast development](cast-development.md) for plan-cast, check-continuity and assemble-book.
+
+See [ensemble studies](ensemble.md) for develop-partner, direct-ensemble, inspect-ensemble and assemble-ensemble.
+
+See [visual translation](styles.md) for translate-style, assess-continuity and assemble-styles.
+
 See [performance studies](performance.md) for develop-inner-life, direct-performance, inspect-performance and assemble-performance.
 
 Run commands through `uv run --frozen` from this checkout. The App is a starter view. See [identity sheets](identity-sheets.md) for the design-identity, revise-study, inspect-sheet and assemble-sheet commands.

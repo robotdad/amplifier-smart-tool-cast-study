@@ -1,0 +1,21 @@
+`app` serves the Cast Study app in a browser page on this machine, prints its URL, and keeps
+serving until interrupted. Only this machine can reach it.
+
+Use it in a host that cannot render MCP Apps: start it in the background, then open the URL
+for the person or give it to them. In a host that renders MCP Apps, use `mcp` instead.
+
+```bash
+cast-study app              # on a free port
+cast-study app --port 8788  # on a fixed port
+```
+
+From Python: `app_server()` in `cast_study.lib`. Its `open()` starts serving and returns the
+`url`, and `close()` stops it. `app_view()` returns the view's HTML.
+
+## Arguments
+
+- `--port N`: the port on `127.0.0.1`. Default: a free port.
+
+## Result
+
+The URL on stdout, `http://127.0.0.1:<port>`, then nothing more while it serves.

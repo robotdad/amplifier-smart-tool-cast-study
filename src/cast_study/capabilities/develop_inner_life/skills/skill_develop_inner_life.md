@@ -1,0 +1,3 @@
+Pass IDENTITY (an assembled identity directory), SOURCE (UTF-8 manuscript), DECISION (creator record JSON) and OUTPUT (new JSON path). DECISION contains owner, on (ISO date), statement, scope, preserve and lowercase SHA-256 values sheet_sha256 and source_sha256.
+One fresh vision call receives the name, preservation constraints, complete source and approved head and body plates. No earlier reviews. Choose --agent-provider, --model and --reasoning-effort. One session up to 210 seconds, cost unknown. Inspect OUTPUT.attempt before starting again.
+Returns an InnerLife JSON to stdout and OUTPUT. Two checked source phrases support a proposed interpretation, competing reading and test. This does not approve motives.

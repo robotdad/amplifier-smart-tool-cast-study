@@ -1,0 +1,31 @@
+`mcp` runs the tool's MCP server over stdio, with the app as an
+[MCP App](https://github.com/modelcontextprotocol/ext-apps). The host shows the app's view
+itself, in the chat, a panel, or a window.
+
+Register it only in a host that renders MCP Apps; elsewhere, use `cast-study app`. The host
+starts the process, so do not run it in a terminal: it waits for an MCP client on stdin. From
+Python: `run_stdio()` in `cast_study.adapters.mcp`.
+
+## Register it in your host
+
+Add the command `cast-study` with the argument `mcp` through the host's own way of adding MCP
+servers. In the common JSON form:
+
+```json
+{ "mcpServers": { "cast-study": { "command": "cast-study", "args": ["mcp"] } } }
+```
+
+`cast-study` must be on the PATH of the machine the host runs on. Reload the host's MCP servers
+after you register it. It is registered once `open_app` is among your tools.
+
+## Tools
+
+- `open_app`: serves the app and returns its browser URL, the same URL on each call. Its
+  `_meta.ui.resourceUri` names the view, so the host shows it.
+- `read_version`: the tool's version. Only the view can call it.
+
+A failure comes back as an error result with `code`, `message`, and `remedy`.
+
+## Resources
+
+- `ui://cast-study/app`: the view.

@@ -1,0 +1,3 @@
+Pass PLAN JSON, STRUCTURE, HEADS, LAYERS (fresh PNGs, in order), LIKENESS (pinned PNG) and OUTPUT (new directory). Add --variation for the pinned second image. Name the external --renderer for provenance.
+Repeat --review with each desired review JSON including the original independent records for any reflections. This checks file identity and linkage, not authorship, actual likeness or which prompt was used.
+The local bundle contains the supplied artwork, references, direction, prompts, reviews and manifest. Inspect before sharing. No source manuscript file, provider call or change of approval. Returns sheet JSON with page location and reviewed or unreviewed status.

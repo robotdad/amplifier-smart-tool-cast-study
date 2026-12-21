@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$name | Expression and performance</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:96px}body{background:#f3efe7;color:#1b3936;margin:auto;width:94%;max-width:1440px;font:18px/1.53 Georgia,serif}
+header,footer,nav,.controls,.options,.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #a2afa6;padding:18px 0}footer{border-top:1px solid #a2afa6;border-bottom:0;margin:32px 0}
+header,small,footer,h3,figcaption{font:600 13px/1.45 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+nav,button,summary,.fine,.reading>a{font:15px/1.45 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none}
+nav{gap:10px 20px}a{color:inherit;text-underline-offset:4px}h1,h2{font-weight:400;letter-spacing:-.04em;line-height:1.1;margin:0}h1{font-size:clamp(40px,5.1vw,78px)}h2{font-size:clamp(26px,2.55vw,43px);margin:6px 0 16px}
+p{margin:6px 0 14px;max-width:78ch}.line{margin-top:20px}.fine{color:#435854}
+h3,figcaption,summary,small,a:hover{color:#894525}
+.controls{position:sticky;top:0;background:#f3efe7;z-index:2;padding:10px 0;border-bottom:1px solid #9baa9f;align-items:center}
+.options{gap:4px;align-items:center}button{cursor:pointer;color:inherit;border:1px solid #b0bab1;background:none;padding:6px 12px;border-radius:4px}button:hover{background:#d8e1d8}button[aria-pressed=true]{background:#1c4a43;color:white;border-color:#1c4a43}
+section{padding:18px 0 26px;border-bottom:1px solid #9baa9f}section:last-child{border:none}
+figure{margin:14px 0}figcaption{margin-bottom:6px}img{display:block;width:100%;height:auto}a.plate{display:block;overflow:hidden;box-shadow:0 0 0 1px #2f231c1a;cursor:zoom-in}
+body[data-track=face] .body,body[data-track=body] .expression{display:none}
+body[data-beat]:not([data-beat=all]) .take{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+body[data-beat]:not([data-beat=all]) .take h2,.reading{grid-column:1/-1}
+body[data-beat]:not([data-beat=all]) img{width:300%;transform:translateX(var(--shift,0))}
+body[data-beat]:not([data-beat=all]):not([data-track=both]) .take{display:block}
+body[data-beat]:not([data-beat=all]):not([data-track=both]) figure{max-width:580px;margin:auto}
+details{padding:14px 0;border-top:1px solid #c4c8bc;margin:18px 0 0}summary{cursor:pointer}details[open]>summary{margin-bottom:15px}
+blockquote{margin:18px 0;padding:6px 18px;border-left:2px solid #974a26;font-size:22px;font-style:italic}
+.beats,.intent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px}.intent{grid-template-columns:1fr 1fr}
+h3{margin:10px 0 0}article{overflow-wrap:anywhere}#inner{border:0}#inner h2{margin-top:15px}
+@media(max-width:760px){.controls{gap:5px}button{padding:5px 9px;font-size:14px}header,footer,small,h3,figcaption{font-size:11px}.intent,.beats{grid-template-columns:1fr}html{scroll-padding-top:120px}body[data-beat]:not([data-beat=all]) .take{display:block}nav{font-size:14px}.fine{font-size:14px}}
+@media print{.controls,nav,summary,footer{display:none}.take{break-before:page}.plate img{max-height:38vh;object-fit:contain}details{display:none}}
+</style></head>
+<body data-beat="all" data-track="both"><header><span>Cast Study &nbsp; / &nbsp; Expression and performance</span><nav>$navigation<a href="#inner">Inner life</a></nav></header>
+<div class="line"><h1>$name</h1><small>Acting studies &nbsp; / &nbsp; For review</small></div>
+<p class="fine">Read each row from left to right. Where does the choice become visible? Isolate a beat or hide a row to see what carries it. Open any drawing for the complete original.</p>
+<div class="controls">
+<div class="options" role="group" aria-label="Study"><button data-track="both">Both</button><button data-track="face">Expression</button><button data-track="body">Body</button></div>
+<div class="options" role="group" aria-label="Beat"><button data-beat="all">Sequence</button><button data-beat="1">01</button><button data-beat="2">02</button><button data-beat="3">03</button></div>
+</div>
+<main>$sections</main>
+<details id="inner"><summary>Inner life &nbsp; / &nbsp; A working interpretation</summary>
+<h2>Two details from the source</h2><blockquote>$first</blockquote><blockquote>$second</blockquote>
+<div class="intent">$interpretation</div><h3>Keep from the approved identity</h3><p>$preserve</p>
+<p class="fine"><a href="inner-life.json">Interpretation record</a> &nbsp; / &nbsp; <a href="edition.json">Edition record</a></p></details>
+<footer><span>$name &nbsp; / &nbsp; Cast Study</span><a href="#">Top</a></footer>
+<script>
+const buttons=Array.from(document.querySelectorAll('button'));
+function select(key,value,move){
+ const keep=Array.from(document.querySelectorAll('.take')).find(el=>el.getBoundingClientRect().bottom>160);
+ const scroll=move&&keep&&keep.getBoundingClientRect().top<110;
+ document.body.dataset[key]=value;
+ if(key==='beat')document.body.style.setProperty('--shift',value==='all'?'0%':(1-Number(value))*100/3+'%');
+ buttons.filter(b=>key in b.dataset).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
+ if(scroll)keep.scrollIntoView();
+}
+buttons.forEach(b=>{const key=Object.keys(b.dataset)[0];b.onclick=()=>select(key,b.dataset[key],true)});
+select('beat','all');select('track','both');
+const inner=document.getElementById('inner');
+document.querySelector('a[href="#inner"]').onclick=()=>inner.open=true;
+if(location.hash==='#inner')inner.open=true;
+</script></body></html>

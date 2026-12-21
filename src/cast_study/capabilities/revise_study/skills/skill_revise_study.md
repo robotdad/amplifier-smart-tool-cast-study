@@ -1,0 +1,2 @@
+Pass PLAN JSON, TARGET (structure, heads or layers), PREVIOUS rendered PNG, AUTHOR, INSTRUCTION (complete replacement prompt), OUTPUT (new plan JSON).
+The caller identifies the previous picture. Retain the parent plan. Writes a proposal linked to the supplied plan and picture hashes, returns it to stdout. Original run receipt applies to the initial design. Render the changed view externally, then inspect the new set. Never promotes changes.
